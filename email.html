@@ -51,6 +51,35 @@
   <p style="margin:0;color:#5c5c5c;font-size:15px;">{{ phone.unreadable }} item(s) from your phone couldn't be read. Check the Text steps in the Shortcut.</p>
   {% endif %}
   {% endif %}
+
+  {% if picks and picks.reads %}
+  <h2 style="font-size:19px;margin:28px 0 12px;">To read</h2>
+  {% for r in picks.reads %}
+  <div style="margin:0 0 20px;">
+    <div style="font-size:15px;color:#5c5c5c;">{{ r.label }}</div>
+    {% if r.kind == "book" %}
+    <div><strong>{{ r.title }}</strong> by {{ r.author }}</div>
+    <div style="font-size:15px;color:#5c5c5c;">In the book <em>{{ r.book }}</em>, ISBN {{ r.isbn }}. Buy or borrow.</div>
+    {% else %}
+    <div><a href="{{ r.url }}" style="color:#1a4f8b;">{{ r.title }}</a></div>
+    <div style="font-size:15px;color:#5c5c5c;">{{ r.source }}{% if r.access %}. <strong>{{ r.access }}</strong>{% endif %}</div>
+    {% endif %}
+    {% if r.why %}<div>{{ r.why }}</div>{% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  {% if picks and picks.music %}
+  <h2 style="font-size:19px;margin:28px 0 8px;">To hear</h2>
+  <div><a href="{{ picks.music.url }}" style="color:#1a4f8b;">{{ picks.music.artist }}, <em>{{ picks.music.title }}</em></a></div>
+  {% if picks.music.why %}<div>{{ picks.music.why }}</div>{% endif %}
+  {% endif %}
+
+  {% if picks is none %}
+  <p style="margin:28px 0 0;">The reads couldn't be put together this morning.</p>
+  {% elif picks and not picks.by_gemini %}
+  <p style="margin:28px 0 0;color:#5c5c5c;font-size:15px;">Gemini wasn't available, so these are the newest pieces from your sources.</p>
+  {% endif %}
 </div>
 </body>
 </html>

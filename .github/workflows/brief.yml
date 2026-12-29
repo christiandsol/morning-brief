@@ -32,9 +32,10 @@ jobs:
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           BRIEF_TO: ${{ secrets.BRIEF_TO }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Save state
         run: |
-          git add state.json 2>/dev/null || exit 0
+          for f in state.json history.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && exit 0
           git config user.name "morning-brief"
           git config user.email "morning-brief@users.noreply.github.com"

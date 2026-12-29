@@ -1,4 +1,4 @@
-"""Morning brief, step 1: calendar + reminders + weather, sent by email.
+"""Morning brief: calendar, reminders, weather, reads and music, sent by email.
 
 Usage:
   python brief.py                          run for real (inside GitHub Actions)
@@ -17,8 +17,11 @@ import requests
 import yaml
 from jinja2 import Environment, FileSystemLoader
 
+import reads
+
 ROOT = Path(__file__).parent
 STATE_FILE = ROOT / "state.json"
+HISTORY_FILE = ROOT / "history.json"
 
 
 # ---------- phone data ----------
@@ -170,6 +173,21 @@ def plain_text(ctx):
             lines.append(f"{'All day' if e['all_day'] else clock(e['start'])}  {e['title']}")
         lines += [f"Due: {r['title']}" for r in phone["due"]]
         lines += [f"Overdue: {r['title']}" for r in phone["overdue"][:5]]
+    picks = ctx.get("picks") or {}
+    for r in picks.get("reads", []):
+        if r["kind"] == "book":
+            lines += ["", f"{r['label']}: {r['title']} by {r['author']}",
+                      f"In {r['book']}, ISBN {r['isbn']}"]
+        else:
+            tag = f" ({r['access']})" if r["access"] else ""
+            lines += ["", f"{r['label']}: {r['title']}, {r['source']}{tag}", r["url"]]
+        if r["why"]:
+            lines.append(r["why"])
+    if picks.get("music"):
+        m = picks["music"]
+        lines += ["", f"Listen: {m['artist']}, {m['title']}", m["url"]]
+        if m["why"]:
+            lines.append(m["why"])
     return "\n".join(lines)
 
 
@@ -202,7 +220,13 @@ def send_email(subject, text, html):
 
 # ---------- main ----------
 
-def build(payload, cfg, now):
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def build(payload, cfg, now, history=None, reuse=True):
+    """Returns (what goes in the email, updated reading history)."""
+    history = history or {}
     tz = ZoneInfo(cfg["timezone"])
     phone = parse_phone(payload, tz, now.date(),
                         cfg.get("skip_calendars") or (), cfg.get("skip_lists") or ())
@@ -211,7 +235,12 @@ def build(payload, cfg, now):
     except Exception as err:  # one broken source must not stop the brief
         print(f"weather failed: {type(err).__name__}")
         weather = "Weather is unavailable this morning."
-    return {"day": day_label(now), "weather": weather, "phone": phone}
+    try:
+        picks, history = reads.daily_picks(cfg, history, now.date(), reuse)
+    except Exception as err:
+        print(f"reads failed: {type(err).__name__}: {err}")
+        picks = None
+    return {"day": day_label(now), "weather": weather, "phone": phone, "picks": picks}, history
 
 
 def main():
@@ -219,13 +248,14 @@ def main():
     ap.add_argument("--preview", metavar="SAMPLE_JSON")
     args = ap.parse_args()
 
-    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
     now = datetime.now(ZoneInfo(cfg["timezone"]))
 
     if args.preview:
         raw = Path(args.preview).read_text().replace("TODAY", now.date().isoformat())
         raw = raw.replace("YESTERDAY", (now.date() - timedelta(days=1)).isoformat())
-        (ROOT / "preview.html").write_text(render(build(json.loads(raw), cfg, now)))
+        ctx, _ = build(json.loads(raw), cfg, now)
+        (ROOT / "preview.html").write_text(render(ctx), encoding="utf-8")
         print("wrote preview.html")
         return
 
@@ -234,16 +264,19 @@ def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     payload = event.get("client_payload")
     has_phone = bool(payload) and "events" in payload
-    state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
+    state = load(STATE_FILE)
 
     event_name = os.environ["GITHUB_EVENT_NAME"]
     if not should_send(event_name, has_phone, state, now, cfg["send_hour"]):
         print("nothing to send")
         return
 
-    ctx = build(payload, cfg, now)
+    # Manual runs always choose fresh picks and are left out of the history.
+    manual = event_name == "workflow_dispatch"
+    ctx, history = build(payload, cfg, now, load(HISTORY_FILE), reuse=not manual)
     send_email(f"Your brief for {ctx['day']}", plain_text(ctx), render(ctx))
-    if event_name != "workflow_dispatch":
+    if not manual:
+        HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         STATE_FILE.write_text(json.dumps(
             {"date": now.date().isoformat(), "with_phone": has_phone}) + "\n")
     print("sent")

@@ -11,18 +11,12 @@ send_hour: 8
 skip_calendars: []
 skip_lists: []
 
-# ---- Not used until steps 2 and 3 ----
-# Gemini, free tier only: keep billing off in Google AI Studio.
-# Free-tier data can be used by Google, so only articles, goals and taste are
-# sent to it. Calendar and reminders never are.
-ai_provider: gemini
-
-goals:            # in order of importance
+goals:            # in order of importance (not used until step 3)
   - create community
   - read and write more
   - go to the gym
 
-taste:
+taste:            # sent to Gemini to guide picks; feeds are in reading.yaml
   writers: [Gabriel García Márquez, John Steinbeck, Clarice Lispector, John Williams, Stefan Zweig]
   music: [pop rap, R&B, Tame Impala, open to anything]
   weekend: one longer story, lighter schedule

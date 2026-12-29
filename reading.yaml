@@ -1,0 +1,73 @@
+# Everything about the reads and music lives here. Edit freely.
+#
+# Test the feeds from your computer:  python reads.py --check-feeds
+
+# Free-tier models, tried in order. Keep billing off in Google AI Studio.
+gemini_models: [gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite]
+
+weekday_slots: [essay, story, science, life, wild]
+weekend_slots: [story, essay, wild]        # the story comes first, and is a longer one
+
+# Titles matching any of these are never picked (case-insensitive).
+skip_titles:
+  - "^lit hub (daily|weekly)"
+  - "^the watchlist"
+  - "^top 10 most read"
+  - "^hackaday (podcast|links)"
+  - "^this week in"
+  - "giveaway|gift guide|newsletter"
+
+# access: free, paywalled, or maybe (some articles are paywalled)
+# max_age_days: how far back to look for something you haven't seen
+slots:
+  essay:
+    label: Essay
+    brief: an essay with exceptional prose, on any subject
+    max_age_days: 120
+    feeds:
+      - {name: Aeon, url: "https://aeon.co/essays/feed.rss", access: free}
+      - {name: The Paris Review, url: "https://www.theparisreview.org/blog/feed/", access: maybe}
+      - {name: Literary Hub, url: "https://lithub.com/feed/", access: free}
+      - {name: Longreads, url: "https://longreads.com/feed/", access: maybe}
+  story:
+    label: Short story
+    brief: a complete short story, never a review, interview, list or novel excerpt
+    max_age_days: 365
+    feeds:
+      - {name: Electric Literature, url: "https://electricliterature.com/category/recommended-reading/feed/", access: free}
+      - {name: Words Without Borders, url: "https://wordswithoutborders.org/feed/", access: free}
+  science:
+    label: Science, tech, and math
+    brief: a current development in technology, mathematics or physics, explained well
+    max_age_days: 30
+    feeds:
+      - {name: Quanta, url: "https://www.quantamagazine.org/feed/", access: free}
+      - {name: Nautilus, url: "https://nautil.us/feed/", access: maybe}
+      - {name: The New York Times, url: "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml", access: paywalled}        # untested
+      - {name: The New York Times, url: "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml", access: paywalled}     # untested
+  life:
+    label: Life
+    brief: existential advice, a hot take, or an ordinary person's experience and what it taught them
+    max_age_days: 180
+    feeds:
+      - {name: The Marginalian, url: "https://www.themarginalian.org/feed/", access: free}
+      - {name: Human Parts on Medium, url: "https://medium.com/feed/human-parts", access: maybe}
+      - {name: The Guardian, url: "https://www.theguardian.com/lifeandstyle/series/experience/rss", access: free}   # untested
+  wild:
+    label: Out of your comfort zone
+    brief: something surprising, far from literature, music and mainstream science news
+    max_age_days: 60
+    feeds:
+      - {name: Atlas Obscura, url: "https://www.atlasobscura.com/feeds/latest", access: free}
+      - {name: The Public Domain Review, url: "https://publicdomainreview.org/rss.xml", access: free}
+      - {name: Open Culture, url: "https://www.openculture.com/feed", access: free}
+      - {name: Hackaday, url: "https://hackaday.com/blog/feed/", access: free}
+      - {name: Collectors Weekly, url: "https://www.collectorsweekly.com/articles/feed/", access: free}    # untested
+      - {name: Rock Paper Shotgun, url: "https://www.rockpapershotgun.com/feed", access: free}             # untested
+
+music:
+  max_age_days: 45
+  feeds:
+    - {name: Stereogum, url: "https://www.stereogum.com/feed/"}
+    - {name: Pitchfork, url: "https://pitchfork.com/feed/feed-album-reviews/rss"}     # untested
+    - {name: Pitchfork, url: "https://pitchfork.com/feed/feed-track-reviews/rss"}     # untested

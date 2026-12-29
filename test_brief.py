@@ -77,13 +77,14 @@ def test_should_send():
 
 def test_render_escapes_titles():
     phone = parse("2026-12-30T10:00:00-08:00|2026-12-30T11:00:00-08:00|H|<script>x")
-    html = brief.render({"day": "D", "weather": "W", "phone": phone})
+    html = brief.render({"day": "D", "weather": "W", "phone": phone, "picks": None})
     assert "<script>" not in html
 
 
 def test_weather_failure_still_builds(monkeypatch):
-    def boom(cfg):
+    def boom(*args):
         raise RuntimeError
     monkeypatch.setattr(brief, "fetch_weather", boom)
-    ctx = brief.build(None, {"timezone": "America/Los_Angeles"}, NOW)
+    monkeypatch.setattr(brief.reads, "daily_picks", boom)
+    ctx, _ = brief.build(None, {"timezone": "America/Los_Angeles"}, NOW)
     assert "unavailable" in ctx["weather"] and "didn't check in" in brief.render(ctx)

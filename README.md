@@ -1,7 +1,7 @@
 # Morning brief
 
-Step 1: your iPhone sends today's calendar and reminders to a private GitHub
-repo, which adds the weather and emails you.
+Your iPhone sends today's calendar and reminders to a private GitHub repo, which
+adds the weather, five reads and a music pick, and emails you.
 
 Type every password and token below straight into GitHub or your phone. Never
 put one in a file here or paste one into a chat.
@@ -35,10 +35,12 @@ Check that `.github/workflows/brief.yml` made it. The branch must be `main`.
 2. In the repo, open **Settings > Secrets and variables > Actions** and add:
    - `GMAIL_ADDRESS`: your Gmail address
    - `GMAIL_APP_PASSWORD`: the app password
+   - `GEMINI_API_KEY`: a free key from https://aistudio.google.com/apikey, on a
+     project with no billing account
    - `BRIEF_TO`: optional, if the brief should go to another address
 
 **Test:** open **Actions > Morning brief > Run workflow**. You should get an
-email with the weather and a note that your phone didn't check in.
+email with the weather, reads, music and a note that your phone didn't check in.
 
 ## 4. Create a token for your phone
 
@@ -91,6 +93,23 @@ daily, set to **Run Immediately**, that runs "Morning Brief".
 `state.json`, lock the phone and wait. If it only works unlocked, that's the
 thing to fix before step 2.
 
+## 7. Tune the reads
+
+Sources, slots and models are in `reading.yaml`; your favorite
+writers and music are in `config.yaml`. Check every feed with:
+
+```
+python reads.py --check-feeds
+```
+
+- What you've been sent is kept in `history.json`, so nothing repeats. Deleting
+  it resets that.
+- **Run workflow** picks fresh reads each time and doesn't touch the history.
+- Paywall labels go by source, because feeds don't say which articles are locked.
+- For book suggestions, the ISBN comes from Open Library, never from Gemini.
+- Gemini gets the article listings, your taste and what you've been sent
+  recently. It never gets your calendar or reminders.
+
 ## If something goes wrong
 
 | What you see | Likely cause |
@@ -98,5 +117,6 @@ thing to fix before step 2.
 | 401 or 404 in the Shortcut | Wrong token, username or repo name |
 | 422 in the Shortcut | `client_payload` isn't a Dictionary, or `event_type` is missing |
 | "Item(s) couldn't be read" in the email | Dates in the Shortcut aren't ISO 8601 |
+| "Gemini wasn't available" in the email | Open the run's `python brief.py` step. 429 is the free limit; 403 is the key; "no GEMINI_API_KEY" means the secret is missing |
 | Red run in Actions, at login | Gmail app password or address is wrong |
 | Email with no calendar at about 8:20 | The phone didn't run; this is the backup |
