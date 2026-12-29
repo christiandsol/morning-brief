@@ -1,0 +1,42 @@
+name: Morning brief
+
+on:
+  repository_dispatch:
+    types: [morning]        # sent by the iPhone Shortcut
+  schedule:                 # backup, 8:20 AM Pacific in winter and summer (UTC below)
+    - cron: "20 16 * * *"
+    - cron: "20 15 * * *"
+  workflow_dispatch:        # "Run workflow" button, for testing
+
+permissions:
+  contents: write           # to save state.json
+
+concurrency:
+  group: morning-brief      # never run two at once
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main         # always start from the latest state.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python brief.py
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          BRIEF_TO: ${{ secrets.BRIEF_TO }}
+      - name: Save state
+        run: |
+          git add state.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "morning-brief"
+          git config user.email "morning-brief@users.noreply.github.com"
+          git commit -m "Brief sent"
+          git push

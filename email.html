@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="margin:0;padding:24px 16px;background:#ffffff;color:#1f1f1f;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.5;">
+<div style="max-width:560px;margin:0 auto;">
+  <h1 style="font-size:26px;line-height:1.2;font-weight:normal;margin:0 0 8px;">{{ day }}</h1>
+  <p style="margin:0 0 28px;">{{ weather }}</p>
+
+  {% if phone is none %}
+  <p style="margin:0 0 28px;">Your phone didn't check in this morning, so your calendar and reminders are missing.</p>
+  {% else %}
+  <h2 style="font-size:19px;margin:0 0 8px;">Today</h2>
+  {% if phone.events %}
+  <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 28px;font-size:17px;">
+    {% for e in phone.events %}
+    <tr>
+      <td style="width:92px;padding:4px 12px 4px 0;vertical-align:top;white-space:nowrap;color:#5c5c5c;">{{ "All day" if e.all_day else e.start | clock }}</td>
+      <td style="padding:4px 0;">{{ e.title }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p style="margin:0 0 28px;">Nothing on the calendar.</p>
+  {% endif %}
+
+  {% if phone.due %}
+  <h2 style="font-size:19px;margin:0 0 8px;">Due today</h2>
+  <ul style="margin:0 0 28px;padding-left:20px;">
+    {% for r in phone.due %}
+    <li style="padding:2px 0;">{{ r.title }}{% if r.timed %} <span style="color:#5c5c5c;">at {{ r.due | clock }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if phone.overdue %}
+  <h2 style="font-size:19px;margin:0 0 8px;">Overdue</h2>
+  <ul style="margin:0 0 28px;padding-left:20px;">
+    {% for r in phone.overdue[:5] %}
+    <li style="padding:2px 0;">{{ r.title }}</li>
+    {% endfor %}
+    {% if phone.overdue | length > 5 %}
+    <li style="padding:2px 0;color:#5c5c5c;">and {{ phone.overdue | length - 5 }} more</li>
+    {% endif %}
+  </ul>
+  {% endif %}
+
+  {% if phone.unreadable %}
+  <p style="margin:0;color:#5c5c5c;font-size:15px;">{{ phone.unreadable }} item(s) from your phone couldn't be read. Check the Text steps in the Shortcut.</p>
+  {% endif %}
+  {% endif %}
+</div>
+</body>
+</html>

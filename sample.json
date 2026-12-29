@@ -1,0 +1,4 @@
+{
+  "events": "TODAYT00:00:00-08:00|TODAYT23:59:59-08:00|Birthdays|Sam's birthday\nTODAYT09:30:00-08:00|TODAYT10:00:00-08:00|Work|Standup\nTODAYT15:00:00-08:00|TODAYT16:00:00-08:00|Home|Dentist",
+  "reminders": "TODAYT17:00:00-08:00|Home|Pay electric bill\nYESTERDAYT00:00:00-08:00|Home|Return library books\n|Someday|Learn to make pasta"
+}

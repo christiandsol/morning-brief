@@ -1,0 +1,28 @@
+# San Jose, CA
+latitude: 37.3382
+longitude: -121.8863
+timezone: America/Los_Angeles
+
+# The backup run won't send before this hour (local time).
+send_hour: 8
+
+# Exact names to leave out of the brief. To keep them off GitHub entirely,
+# filter them out in the Shortcut instead.
+skip_calendars: []
+skip_lists: []
+
+# ---- Not used until steps 2 and 3 ----
+# Gemini, free tier only: keep billing off in Google AI Studio.
+# Free-tier data can be used by Google, so only articles, goals and taste are
+# sent to it. Calendar and reminders never are.
+ai_provider: gemini
+
+goals:            # in order of importance
+  - create community
+  - read and write more
+  - go to the gym
+
+taste:
+  writers: [Gabriel García Márquez, John Steinbeck, Clarice Lispector, John Williams, Stefan Zweig]
+  music: [pop rap, R&B, Tame Impala, open to anything]
+  weekend: one longer story, lighter schedule
