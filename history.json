@@ -1,0 +1,113 @@
+{
+ "seen": [
+  {
+   "date": "2026-12-29",
+   "slot": "essay",
+   "key": "theparisreview.org/blog/2026/12/18/solar-flare",
+   "title": "Flare-Up: The Dubious, Noirlike History of Solar Power",
+   "source": "The Paris Review"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "story",
+   "key": "wordswithoutborders.org/read/article/2026-12/the-manigua-esquivel-meadowcroft",
+   "title": "The Manigua",
+   "source": "Words Without Borders"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "science",
+   "key": "quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216",
+   "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+   "source": "Quanta"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "life",
+   "key": "themarginalian.org/2026/12/28/le-guin-life",
+   "title": "Ursula K. Le Guin on the Meaning of Life",
+   "source": "The Marginalian"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "wild",
+   "key": "publicdomainreview.org/essay/rilke-in-spain-and-the-spirit-world",
+   "title": "“Can You Feel the Angel?”: Rilke in Spain and the Spirit World",
+   "source": "The Public Domain Review"
+  },
+  {
+   "date": "2026-12-29",
+   "slot": "music",
+   "key": "stereogum.com/2668190/sza-shares-low-video-with-travis-scott/news",
+   "title": "SZA Shares “Low” Video With Travis Scott",
+   "source": "Stereogum"
+  }
+ ],
+ "music": [
+  {
+   "date": "2026-12-29",
+   "artist": "SZA",
+   "title": "Low"
+  }
+ ],
+ "books": [],
+ "today": {
+  "date": "2026-12-29",
+  "picks": {
+   "reads": [
+    {
+     "kind": "article",
+     "label": "Essay",
+     "title": "Flare-Up: The Dubious, Noirlike History of Solar Power",
+     "url": "https://www.theparisreview.org/blog/2026/12/18/solar-flare/",
+     "source": "The Paris Review",
+     "access": "May be paywalled",
+     "why": "Explore the peculiar and historical early dreams of solar energy through a fascinating noir-like lens."
+    },
+    {
+     "kind": "article",
+     "label": "Short story",
+     "title": "The Manigua",
+     "url": "https://wordswithoutborders.org/read/article/2026-12/the-manigua-esquivel-meadowcroft/",
+     "source": "Words Without Borders",
+     "access": "",
+     "why": "Immerse yourself in a evocative and distant narrative that unfolds slowly through a memorable afternoon lunch."
+    },
+    {
+     "kind": "article",
+     "label": "Science, tech, and math",
+     "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+     "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+     "source": "Quanta",
+     "access": "",
+     "why": "Discover the mind-bending mystery of superfast spinning asteroids that defy our basic assumptions."
+    },
+    {
+     "kind": "article",
+     "label": "Life",
+     "title": "Ursula K. Le Guin on the Meaning of Life",
+     "url": "https://www.themarginalian.org/2026/12/28/le-guin-life/",
+     "source": "The Marginalian",
+     "access": "",
+     "why": "Ponder the profound meaning of human survival and consciousness through the brilliant lens of Ursula K. Le Guin."
+    },
+    {
+     "kind": "article",
+     "label": "Out of your comfort zone",
+     "title": "“Can You Feel the Angel?”: Rilke in Spain and the Spirit World",
+     "url": "https://publicdomainreview.org/essay/rilke-in-spain-and-the-spirit-world",
+     "source": "The Public Domain Review",
+     "access": "",
+     "why": "Venture into Rainer Maria Rilke's bizarre 1912 Spanish adventure involving a séance ghost and friendly goats."
+    }
+   ],
+   "music": {
+    "artist": "SZA",
+    "title": "Low",
+    "why": "Enjoy SZA's incredible artistry paired with Travis Scott in this captivating visual release.",
+    "url": "https://open.spotify.com/search/SZA%20Low"
+   },
+   "by_gemini": true
+  }
+ }
+}
