@@ -71,3 +71,27 @@ music:
     - {name: Stereogum, url: "https://www.stereogum.com/feed/"}
     - {name: Pitchfork, url: "https://pitchfork.com/feed/feed-album-reviews/rss"}     # untested
     - {name: Pitchfork, url: "https://pitchfork.com/feed/feed-track-reviews/rss"}     # untested
+
+# One long video a day. Needs the YOUTUBE_API_KEY secret.
+# To add a channel, use the @handle from its YouTube page.
+video:
+  min_minutes: 20
+  brief: a captivating long video, either a great video essay, a funny conversation, or something new and important to learn
+  channels:
+    - "@sooootruepod"          # So True with Caleb Hearon
+    # Video essays
+    - "@JacobGeller"
+    - "@LikeStoriesofOld"
+    - "@FoldingIdeas"
+    - "@ContraPoints"
+    - "@PhilosophyTube"
+    - "@hbomberguy"
+    - "@Defunctland"
+    - "@BroeyDeschanel"
+    - "@FDSignifire"
+    # Learning something
+    - "@FallofCivilizations"
+    - "@3blue1brown"
+    - "@veritasium"
+    - "@Wendoverproductions"
+    - "@johnnyharris"

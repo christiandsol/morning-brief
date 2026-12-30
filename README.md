@@ -37,6 +37,8 @@ Check that `.github/workflows/brief.yml` made it. The branch must be `main`.
    - `GMAIL_APP_PASSWORD`: the app password
    - `GEMINI_API_KEY`: a free key from https://aistudio.google.com/apikey, on a
      project with no billing account
+   - `YOUTUBE_API_KEY`: a free key with the YouTube Data API v3 enabled (optional;
+     without it there's no daily video)
    - `BRIEF_TO`: optional, if the brief should go to another address
 
 **Test:** open **Actions > Morning brief > Run workflow**. You should get an
@@ -102,6 +104,8 @@ writers and music are in `config.yaml`. Check every feed with:
 python reads.py --check-feeds
 ```
 
+- Video channels are listed by @handle under `video`. Only videos of at least
+  `min_minutes` are ever picked.
 - What you've been sent is kept in `history.json`, so nothing repeats. Deleting
   it resets that.
 - **Run workflow** picks fresh reads each time and doesn't touch the history.

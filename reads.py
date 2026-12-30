@@ -21,6 +21,8 @@ import feedparser
 import requests
 import yaml
 
+import videos
+
 ROOT = Path(__file__).parent
 HEADERS = {"User-Agent": "morning-brief/1.0 (personal RSS reader)"}
 ACCESS_LABEL = {"paywalled": "Paywalled", "maybe": "May be paywalled", "free": ""}
@@ -91,6 +93,18 @@ def gather(rcfg):
     return found
 
 
+def gather_videos(rcfg):
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key or not rcfg.get("video"):
+        print("no YOUTUBE_API_KEY, so no video today")
+        return []
+    results = videos.fetch_all(rcfg["video"], key)
+    for handle, _, error in results:
+        if error:
+            print(f"video problem: {handle}: {error}")
+    return [found for _, found, _ in results]
+
+
 def shortlist(entries, seen, today, max_age, skip=(), avoid_sources=()):
     """Newest unseen entries, taking turns between sources so none dominates."""
     by_source, used = {}, set()
@@ -117,7 +131,7 @@ def shortlist(entries, seen, today, max_age, skip=(), avoid_sources=()):
 
 # ---------- Gemini ----------
 
-def schema(slots):
+def schema(slots, video=()):
     text = {"type": "string"}
     props = {
         "reads": {"type": "array", "items": {
@@ -134,10 +148,14 @@ def schema(slots):
         "properties": {"slot": {"type": "string", "enum": list(slots)},
                        "piece": text, "book_title": text, "author": text, "why": text},
         "required": ["slot", "piece", "book_title", "author", "why"]}}
-    return {"type": "object", "properties": props, "required": ["reads", "books", "music"]}
+    required = ["reads", "books", "music"]
+    if video:
+        props["video"] = {"type": "object", "properties": {"id": text, "why": text}, "required": ["id", "why"]}
+        required.append("video")
+    return {"type": "object", "properties": props, "required": required}
 
 
-def make_prompt(slots, music, rcfg, taste, history, weekend):
+def make_prompt(slots, music, rcfg, taste, history, weekend, video=()):
     lines = [
         "You choose the reading and music for one person's morning email.",
         f"Writers they love: {', '.join(taste.get('writers', []))}. Use these as a guide to taste, "
@@ -171,6 +189,12 @@ def make_prompt(slots, music, rcfg, taste, history, weekend):
         lines.append(f"Already sent: {'; '.join(heard)}")
     lines += [json.dumps({"id": e["id"], "title": e["title"], "summary": e["summary"]}, ensure_ascii=False)
               for e in music]
+
+    if video:
+        lines += ["", f"VIDEO: choose one by its id: {rcfg['video']['brief']}. Vary the subject from day to day."]
+        lines += [json.dumps({"id": v["id"], "title": v["title"], "channel": v["source"],
+                              "minutes": v["minutes"], "summary": v["summary"]}, ensure_ascii=False)
+                  for v in video]
 
     past = [f"{b['piece']} ({b['author']})" for b in history.get("books", [])[-150:]]
     lines += ["", "BOOKS: the articles are not your only option. For any slot, if the best thing this person "
@@ -302,13 +326,16 @@ def make_picks(found, rcfg, taste, history, today, key):
         if options:
             slots[name] = options
     music = shortlist(found.get("music", []), seen, today, rcfg["music"]["max_age_days"], skip)
-    for i, e in enumerate([e for v in slots.values() for e in v] + music):
+    watched = [s for s in history.get("seen", []) if s["slot"] == "video"]
+    video = videos.options(found.get("video", []), {s["url"] for s in watched},
+                           [s["source"] for s in watched[-5:]], today)
+    for i, e in enumerate([e for v in slots.values() for e in v] + music + video):
         e["id"] = f"a{i}"
 
     answer = None
-    if key and (slots or music):
-        prompt = make_prompt(slots, music, rcfg, taste, history, weekend)
-        answer = ask_gemini(prompt, schema(slots), rcfg["gemini_models"], key)
+    if key and (slots or music or video):
+        prompt = make_prompt(slots, music, rcfg, taste, history, weekend, video)
+        answer = ask_gemini(prompt, schema(slots, video), rcfg["gemini_models"], key)
     elif not key:
         print("no GEMINI_API_KEY, so using the newest articles")
 
@@ -317,7 +344,7 @@ def make_picks(found, rcfg, taste, history, today, key):
         if isinstance(r, dict):
             chosen.setdefault(r.get("slot"), r)
 
-    out = {"reads": [], "music": None, "by_gemini": answer is not None}
+    out = {"reads": [], "music": None, "video": None, "by_gemini": answer is not None}
     log = {"seen": [], "music": [], "books": []}
     stamp = today.isoformat()
 
@@ -358,6 +385,16 @@ def make_picks(found, rcfg, taste, history, today, key):
     if entry:
         remember(entry, "music")
         log["music"].append({"date": stamp, "artist": out["music"]["artist"], "title": out["music"]["title"]})
+
+    if video:
+        pick = (answer or {}).get("video") or {}
+        chosen_video = next((v for v in video if v["id"] == pick.get("id")), None)
+        v = chosen_video or video[0]
+        out["video"] = {"title": clean(v["title"], 200), "url": v["url"], "source": clean(v["source"], 100),
+                        "length": videos.length_label(v["minutes"]),
+                        "why": clean(pick.get("why"), 220) if chosen_video else ""}
+        log["seen"].append({"date": stamp, "slot": "video", "key": url_key(v["url"]), "url": v["url"],
+                            "title": clean(v["title"], 200), "source": v["source"]})
     return out, log
 
 
@@ -369,7 +406,9 @@ def daily_picks(cfg, history, today, reuse=True):
     if reuse and saved.get("date") == today.isoformat():
         return saved["picks"], history
     rcfg = yaml.safe_load((ROOT / "reading.yaml").read_text(encoding="utf-8"))
-    picks, log = make_picks(gather(rcfg), rcfg, cfg.get("taste") or {}, history, today,
+    found = gather(rcfg)
+    found["video"] = gather_videos(rcfg)
+    picks, log = make_picks(found, rcfg, cfg.get("taste") or {}, history, today,
                             os.environ.get("GEMINI_API_KEY"))
     year_ago = (today - timedelta(days=400)).isoformat()
     updated = {k: [x for x in history.get(k, []) if x["date"] > year_ago] + log[k]
@@ -389,6 +428,12 @@ def check_feeds():
             detail = error or f"{len(entries)} articles" + (
                 f", newest {(today - max(dates)).days} days old" if dates else "")
             print(f"{'FAIL' if error else 'ok  '}  {group:8} {feed['name']:26} {detail}")
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key:
+        print("skipped video channels: YOUTUBE_API_KEY isn't set in this terminal")
+        return
+    for handle, found, error in videos.fetch_all(rcfg["video"], key):
+        print(f"{'FAIL' if error else 'ok  '}  {'video':8} {handle:26} {error or f'{len(found)} long videos'}")
 
 
 if __name__ == "__main__":

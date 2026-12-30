@@ -183,6 +183,11 @@ def plain_text(ctx):
             lines += ["", f"{r['label']}: {r['title']}, {r['source']}{tag}", r["url"]]
         if r["why"]:
             lines.append(r["why"])
+    if picks.get("video"):
+        v = picks["video"]
+        lines += ["", f"Watch: {v['title']}, {v['source']} ({v['length']})", v["url"]]
+        if v["why"]:
+            lines.append(v["why"])
     if picks.get("music"):
         m = picks["music"]
         lines += ["", f"Listen: {m['artist']}, {m['title']}", m["url"]]

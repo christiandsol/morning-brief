@@ -69,6 +69,13 @@
   {% endfor %}
   {% endif %}
 
+  {% if picks and picks.video %}
+  <h2 style="font-size:19px;margin:28px 0 8px;">To watch</h2>
+  <div><a href="{{ picks.video.url }}" style="color:#1a4f8b;">{{ picks.video.title }}</a></div>
+  <div style="font-size:15px;color:#5c5c5c;">{{ picks.video.source }}, {{ picks.video.length }}</div>
+  {% if picks.video.why %}<div>{{ picks.video.why }}</div>{% endif %}
+  {% endif %}
+
   {% if picks and picks.music %}
   <h2 style="font-size:19px;margin:28px 0 8px;">To hear</h2>
   <div><a href="{{ picks.music.url }}" style="color:#1a4f8b;">{{ picks.music.artist }}, <em>{{ picks.music.title }}</em></a></div>
