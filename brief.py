@@ -83,6 +83,38 @@ def parse_phone(payload, tz, today, skip_calendars=(), skip_lists=()):
     return out
 
 
+# ---------- Good Week score ----------
+
+PARTS = {"memory": "Memory", "note": "Something of note", "gym": "Gym",
+         "words": "Reading and writing", "focus": "Focus"}
+
+
+def parse_score(payload, tz, now):
+    """Turn the Good Week app's score file into a line, or None to leave it out.
+
+    The file only changes when the app is used, so one more than two days old is
+    left out rather than shown as if it were current.
+    """
+    try:
+        data = json.loads((payload or {}).get("score") or "")
+        updated = datetime.fromisoformat(data["updated"]).astimezone(tz)
+        week = datetime.fromisoformat(data["weekStart"]).astimezone(tz).date()
+        monday = now.date() - timedelta(days=now.weekday())
+        if now - updated > timedelta(days=2) or week not in (monday, monday - timedelta(days=7)):
+            return None
+        line = f"{round(data['score'])} of {round(data['outOf'])}. Level {data['level']}, Form {data['form']}."
+        if week == monday:
+            # Compare with where each part would be after the days already finished.
+            gaps = {name: part["outOf"] * now.weekday() / 7 - part["points"]
+                    for name, part in data["parts"].items() if name in PARTS}
+            most = max(gaps, key=gaps.get, default=None)
+            if most and gaps[most] >= 1:
+                line += f" Most room: {PARTS[most]}."
+        return {"title": "Good Week" if week == monday else "Good Week, last week", "line": line}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 # ---------- weather ----------
 
 def fetch_weather(cfg):
@@ -165,6 +197,8 @@ def render(context):
 
 def plain_text(ctx):
     lines = [ctx["day"], "", ctx["weather"], ""]
+    if ctx.get("score"):
+        lines += [f"{ctx['score']['title']}: {ctx['score']['line']}", ""]
     phone = ctx["phone"]
     if phone is None:
         lines.append("Your phone didn't check in, so there's no calendar today.")
@@ -245,7 +279,8 @@ def build(payload, cfg, now, history=None, reuse=True):
     except Exception as err:
         print(f"reads failed: {type(err).__name__}: {err}")
         picks = None
-    return {"day": day_label(now), "weather": weather, "phone": phone, "picks": picks}, history
+    return {"day": day_label(now), "weather": weather, "phone": phone, "picks": picks,
+            "score": parse_score(payload, tz, now)}, history
 
 
 def main():

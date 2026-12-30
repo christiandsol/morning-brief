@@ -82,6 +82,16 @@ Menu wording varies a little between iOS versions.
        - `events` (Text): the `Events` variable
        - `reminders` (Text): the `Reminders` variable
 
+**Optional, your Good Week score.** Turn on automatic iCloud copies in the Good
+Week app first. Then, just before *Get Contents of URL*, add:
+
+1. **Get File from Folder**: pick the folder you chose in the app, with the path
+   `good-week-score.json`. Turn off *Error If Not Found*.
+2. **Get Text from Input**: the file.
+
+In `client_payload`, add `score` (Text): that text. Only numbers are sent. The
+line is left out if the score is missing or more than two days old.
+
 **Test:** run it and allow access when asked. The full brief should arrive
 within a couple of minutes. You get one a day; to resend while testing, delete
 `state.json` from the repo.

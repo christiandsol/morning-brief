@@ -1,3 +1,4 @@
+import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -88,3 +89,38 @@ def test_weather_failure_still_builds(monkeypatch):
     monkeypatch.setattr(brief.reads, "daily_picks", boom)
     ctx, _ = brief.build(None, {"timezone": "America/Los_Angeles"}, NOW)
     assert "unavailable" in ctx["weather"] and "didn't check in" in brief.render(ctx)
+
+
+def score_file(updated="2026-12-30T05:00:00Z", week="2026-12-28T08:00:00Z", **changes):
+    parts = {"memory": {"points": 8, "outOf": 24}, "note": {"points": 5.4, "outOf": 19},
+             "gym": {"points": 0, "outOf": 19}, "words": {"points": 9.5, "outOf": 19}}
+    return {"score": json.dumps({"updated": updated, "weekStart": week, "score": 22.9, "outOf": 81,
+                                 "parts": parts, "level": 5, "form": 76} | changes)}
+
+
+def test_score_line():
+    assert brief.parse_score(score_file(), TZ, NOW) == {
+        "title": "Good Week", "line": "23 of 81. Level 5, Form 76. Most room: Gym."}
+
+
+def test_monday_shows_last_week():
+    monday = NOW.replace(year=2027, month=1, day=4)
+    score = brief.parse_score(score_file(updated="2027-01-04T06:00:00Z"), TZ, monday)
+    assert score == {"title": "Good Week, last week", "line": "23 of 81. Level 5, Form 76."}
+
+
+def test_missing_old_or_broken_score_is_left_out():
+    assert brief.parse_score(None, TZ, NOW) is None
+    assert brief.parse_score({"events": ""}, TZ, NOW) is None
+    for text in ("", "not json", "[]", "{}", "null"):
+        assert brief.parse_score({"score": text}, TZ, NOW) is None
+    assert brief.parse_score(score_file(updated="2026-12-27T05:00:00Z"), TZ, NOW) is None
+    assert brief.parse_score(score_file(parts=None), TZ, NOW) is None
+
+
+def test_score_reaches_both_versions_of_the_email():
+    ctx = {"day": "D", "weather": "W", "phone": None, "picks": None,
+           "score": brief.parse_score(score_file(), TZ, NOW)}
+    assert "23 of 81" in brief.render(ctx) and "Good Week: 23 of 81" in brief.plain_text(ctx)
+    ctx["score"] = None
+    assert "Good Week" not in brief.render(ctx) + brief.plain_text(ctx)
