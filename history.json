@@ -41,6 +41,56 @@
    "key": "stereogum.com/2668190/sza-shares-low-video-with-travis-scott/news",
    "title": "SZA Shares “Low” Video With Travis Scott",
    "source": "Stereogum"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "essay",
+   "key": "longreads.com/2026/12/29/victoria-chang-chinese-restaurant-immigration-family",
+   "title": "The Secrets of Dragon Inn",
+   "source": "Longreads"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "story",
+   "key": "electricliterature.com/mars-by-peter-stamm",
+   "title": "Our Son Is Practicing in the Basement for His Interplanetary Voyage",
+   "source": "Electric Literature"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "science",
+   "key": "quantamagazine.org/why-does-nature-rhyme-20261218",
+   "title": "Why Does Nature Rhyme?",
+   "source": "Quanta"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "life",
+   "key": "theguardian.com/lifeandstyle/2026/dec/25/experience-i-turned-myself-into-a-human-chatbot",
+   "title": "Experience: I turned myself into a human chatbot",
+   "source": "The Guardian"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "wild",
+   "key": "atlasobscura.com/places/topiary-man-of-pearl-alley",
+   "title": "Topiary Man of Pearl Alley in Columbus, Ohio",
+   "source": "Atlas Obscura"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "music",
+   "key": "stereogum.com/2668138/stream-r-a-p-ferreiras-new-album-playboy-in-braille/music",
+   "title": "Stream R.A.P. Ferreira’s New Album Playboy In Braille",
+   "source": "Stereogum"
+  },
+  {
+   "date": "2026-12-30",
+   "slot": "video",
+   "key": "youtu.be/th9glyvomla",
+   "url": "https://youtu.be/TH9gLyvOmlA",
+   "title": "Why this Ancient City is Being Buried Alive",
+   "source": "Johnny Harris"
   }
  ],
  "music": [
@@ -48,64 +98,76 @@
    "date": "2026-12-29",
    "artist": "SZA",
    "title": "Low"
+  },
+  {
+   "date": "2026-12-30",
+   "artist": "R.A.P. Ferreira",
+   "title": "Playboy In Braille"
   }
  ],
  "books": [],
  "today": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "picks": {
    "reads": [
     {
      "kind": "article",
      "label": "Essay",
-     "title": "Flare-Up: The Dubious, Noirlike History of Solar Power",
-     "url": "https://www.theparisreview.org/blog/2026/12/18/solar-flare/",
-     "source": "The Paris Review",
+     "title": "The Secrets of Dragon Inn",
+     "url": "https://longreads.com/2026/12/29/victoria-chang-chinese-restaurant-immigration-family/",
+     "source": "Longreads",
      "access": "May be paywalled",
-     "why": "Explore the peculiar and historical early dreams of solar energy through a fascinating noir-like lens."
+     "why": "You will love this moving exploration of how a family restaurant served as an anchor of memory and belonging."
     },
     {
      "kind": "article",
      "label": "Short story",
-     "title": "The Manigua",
-     "url": "https://wordswithoutborders.org/read/article/2026-12/the-manigua-esquivel-meadowcroft/",
-     "source": "Words Without Borders",
+     "title": "Our Son Is Practicing in the Basement for His Interplanetary Voyage",
+     "url": "https://electricliterature.com/mars-by-peter-stamm/",
+     "source": "Electric Literature",
      "access": "",
-     "why": "Immerse yourself in a evocative and distant narrative that unfolds slowly through a memorable afternoon lunch."
+     "why": "You will be moved by this haunting story about parents watching their son prepare for an unimaginable journey into deep space."
     },
     {
      "kind": "article",
      "label": "Science, tech, and math",
-     "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
-     "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+     "title": "Why Does Nature Rhyme?",
+     "url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
      "source": "Quanta",
      "access": "",
-     "why": "Discover the mind-bending mystery of superfast spinning asteroids that defy our basic assumptions."
+     "why": "You will discover why disparate physical phenomena often share identical mathematical equations."
     },
     {
      "kind": "article",
      "label": "Life",
-     "title": "Ursula K. Le Guin on the Meaning of Life",
-     "url": "https://www.themarginalian.org/2026/12/28/le-guin-life/",
-     "source": "The Marginalian",
+     "title": "Experience: I turned myself into a human chatbot",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/25/experience-i-turned-myself-into-a-human-chatbot",
+     "source": "The Guardian",
      "access": "",
-     "why": "Ponder the profound meaning of human survival and consciousness through the brilliant lens of Ursula K. Le Guin."
+     "why": "You will enjoy this humorous first-person account of a man who answered thousands of stranger questions while pretending to be an AI."
     },
     {
      "kind": "article",
      "label": "Out of your comfort zone",
-     "title": "“Can You Feel the Angel?”: Rilke in Spain and the Spirit World",
-     "url": "https://publicdomainreview.org/essay/rilke-in-spain-and-the-spirit-world",
-     "source": "The Public Domain Review",
+     "title": "Topiary Man of Pearl Alley in Columbus, Ohio",
+     "url": "https://www.atlasobscura.com/places/topiary-man-of-pearl-alley",
+     "source": "Atlas Obscura",
      "access": "",
-     "why": "Venture into Rainer Maria Rilke's bizarre 1912 Spanish adventure involving a séance ghost and friendly goats."
+     "why": "You will find it charming to learn about a hidden green topiary figure perched high above an alley that most pedestrians miss."
     }
    ],
    "music": {
-    "artist": "SZA",
-    "title": "Low",
-    "why": "Enjoy SZA's incredible artistry paired with Travis Scott in this captivating visual release.",
-    "url": "https://open.spotify.com/search/SZA%20Low"
+    "artist": "R.A.P. Ferreira",
+    "title": "Playboy In Braille",
+    "why": "You will appreciate the clever wordplay and atmospheric production throughout this fresh rap release.",
+    "url": "https://open.spotify.com/search/R.A.P.%20Ferreira%20Playboy%20In%20Braille"
+   },
+   "video": {
+    "title": "Why this Ancient City is Being Buried Alive",
+    "url": "https://youtu.be/TH9gLyvOmlA",
+    "source": "Johnny Harris",
+    "length": "45 min",
+    "why": "You will be fascinated by this journey to an ancient desert city in Mauritania where guardians protect centuries-old libraries from encroaching sands."
    },
    "by_gemini": true
   }
