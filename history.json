@@ -91,6 +91,49 @@
    "url": "https://youtu.be/TH9gLyvOmlA",
    "title": "Why this Ancient City is Being Buried Alive",
    "source": "Johnny Harris"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "essay",
+   "key": "longreads.com/2026/12/31/profile-adventurer-of-the-rio-grande",
+   "title": "The Bard of the Rio Grande",
+   "source": "Longreads"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "story",
+   "key": "electricliterature.com/christmas-is-a-sad-season-for-the-poor-by-john-cheever",
+   "title": "Everyone Is Drunk on Christmas Charity",
+   "source": "Electric Literature"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "science",
+   "key": "nautil.us/male-birds-with-cheating-mates-spy-on-their-neighbors-more-1288085",
+   "title": "Male Birds With Cheating Mates Spy on Their Neighbors More",
+   "source": "Nautilus"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "life",
+   "key": "themarginalian.org/2026/12/28/best-of-2026",
+   "title": "The Bird in the Heart, the Sea in the Soul, and How to Be More Alive: The Best of The Marginalian 2026",
+   "source": "The Marginalian"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "wild",
+   "key": "openculture.com/2026/12/watch-the-worlds-most-popular-new-years-eve-movie.html",
+   "title": "Watch the World’s Most Popular New Year’s Eve Movie: The Soviet Rom-Com The Irony of Fate (1976)",
+   "source": "Open Culture"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": "video",
+   "key": "youtu.be/wp14-umt3dk",
+   "url": "https://youtu.be/wP14-UMT3dk",
+   "title": "21. Majapahit - Empire of the Islands",
+   "source": "Fall of Civilizations"
   }
  ],
  "music": [
@@ -107,69 +150,64 @@
  ],
  "books": [],
  "today": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "picks": {
    "reads": [
     {
      "kind": "article",
      "label": "Essay",
-     "title": "The Secrets of Dragon Inn",
-     "url": "https://longreads.com/2026/12/29/victoria-chang-chinese-restaurant-immigration-family/",
+     "title": "The Bard of the Rio Grande",
+     "url": "https://longreads.com/2026/12/31/profile-adventurer-of-the-rio-grande/",
      "source": "Longreads",
      "access": "May be paywalled",
-     "why": "You will love this moving exploration of how a family restaurant served as an anchor of memory and belonging."
+     "why": ""
     },
     {
      "kind": "article",
      "label": "Short story",
-     "title": "Our Son Is Practicing in the Basement for His Interplanetary Voyage",
-     "url": "https://electricliterature.com/mars-by-peter-stamm/",
+     "title": "Everyone Is Drunk on Christmas Charity",
+     "url": "https://electricliterature.com/christmas-is-a-sad-season-for-the-poor-by-john-cheever/",
      "source": "Electric Literature",
      "access": "",
-     "why": "You will be moved by this haunting story about parents watching their son prepare for an unimaginable journey into deep space."
+     "why": ""
     },
     {
      "kind": "article",
      "label": "Science, tech, and math",
-     "title": "Why Does Nature Rhyme?",
-     "url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
-     "source": "Quanta",
-     "access": "",
-     "why": "You will discover why disparate physical phenomena often share identical mathematical equations."
+     "title": "Male Birds With Cheating Mates Spy on Their Neighbors More",
+     "url": "https://nautil.us/male-birds-with-cheating-mates-spy-on-their-neighbors-more-1288085/",
+     "source": "Nautilus",
+     "access": "May be paywalled",
+     "why": ""
     },
     {
      "kind": "article",
      "label": "Life",
-     "title": "Experience: I turned myself into a human chatbot",
-     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/25/experience-i-turned-myself-into-a-human-chatbot",
-     "source": "The Guardian",
+     "title": "The Bird in the Heart, the Sea in the Soul, and How to Be More Alive: The Best of The Marginalian 2026",
+     "url": "https://www.themarginalian.org/2026/12/28/best-of-2026/",
+     "source": "The Marginalian",
      "access": "",
-     "why": "You will enjoy this humorous first-person account of a man who answered thousands of stranger questions while pretending to be an AI."
+     "why": ""
     },
     {
      "kind": "article",
      "label": "Out of your comfort zone",
-     "title": "Topiary Man of Pearl Alley in Columbus, Ohio",
-     "url": "https://www.atlasobscura.com/places/topiary-man-of-pearl-alley",
-     "source": "Atlas Obscura",
+     "title": "Watch the World’s Most Popular New Year’s Eve Movie: The Soviet Rom-Com The Irony of Fate (1976)",
+     "url": "https://www.openculture.com/2026/12/watch-the-worlds-most-popular-new-years-eve-movie.html",
+     "source": "Open Culture",
      "access": "",
-     "why": "You will find it charming to learn about a hidden green topiary figure perched high above an alley that most pedestrians miss."
+     "why": ""
     }
    ],
-   "music": {
-    "artist": "R.A.P. Ferreira",
-    "title": "Playboy In Braille",
-    "why": "You will appreciate the clever wordplay and atmospheric production throughout this fresh rap release.",
-    "url": "https://open.spotify.com/search/R.A.P.%20Ferreira%20Playboy%20In%20Braille"
-   },
+   "music": null,
    "video": {
-    "title": "Why this Ancient City is Being Buried Alive",
-    "url": "https://youtu.be/TH9gLyvOmlA",
-    "source": "Johnny Harris",
-    "length": "45 min",
-    "why": "You will be fascinated by this journey to an ancient desert city in Mauritania where guardians protect centuries-old libraries from encroaching sands."
+    "title": "21. Majapahit - Empire of the Islands",
+    "url": "https://youtu.be/wP14-UMT3dk",
+    "source": "Fall of Civilizations",
+    "length": "4 hr 32 min",
+    "why": ""
    },
-   "by_gemini": true
+   "by_gemini": false
   }
  }
 }
