@@ -134,6 +134,56 @@
    "url": "https://youtu.be/wP14-UMT3dk",
    "title": "21. Majapahit - Empire of the Islands",
    "source": "Fall of Civilizations"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "essay",
+   "key": "lithub.com/what-nathaniel-hawthornes-notebooks-reveal-about-his-creative-process",
+   "title": "What Nathaniel Hawthorne’s Notebooks Reveal About His Creative Process",
+   "source": "Literary Hub"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "story",
+   "key": "wordswithoutborders.org/read/article/2026-12/squash-blossom-fritters-lahiri-sinha",
+   "title": "Squash Blossom Fritters",
+   "source": "Words Without Borders"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "science",
+   "key": "quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221",
+   "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+   "source": "Quanta"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "life",
+   "key": "theguardian.com/lifeandstyle/2027/jan/01/experience-new-year-trapped-overnight-cable-car-albuquerque",
+   "title": "Experience: I spent new year trapped overnight in a cable car",
+   "source": "The Guardian"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "wild",
+   "key": "publicdomainreview.org/collection/alpine-architecture",
+   "title": "Demanding the Impossible: Bruno Taut’s Alpine Architektur (1919)",
+   "source": "The Public Domain Review"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "music",
+   "key": "pitchfork.com/reviews/albums/girl-ultra-rrromeo",
+   "title": "RRRomeo",
+   "source": "Pitchfork"
+  },
+  {
+   "date": "2027-01-01",
+   "slot": "video",
+   "key": "youtu.be/qsdjsj2hgey",
+   "url": "https://youtu.be/QsDJsj2HgeY",
+   "title": "We need to talk about Tupac",
+   "source": "F.D Signifier"
   }
  ],
  "music": [
@@ -146,68 +196,78 @@
    "date": "2026-12-30",
    "artist": "R.A.P. Ferreira",
    "title": "Playboy In Braille"
+  },
+  {
+   "date": "2027-01-01",
+   "artist": "RRRomeo",
+   "title": "RRRomeo"
   }
  ],
  "books": [],
  "today": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "picks": {
    "reads": [
     {
      "kind": "article",
      "label": "Essay",
-     "title": "The Bard of the Rio Grande",
-     "url": "https://longreads.com/2026/12/31/profile-adventurer-of-the-rio-grande/",
-     "source": "Longreads",
-     "access": "May be paywalled",
-     "why": ""
+     "title": "What Nathaniel Hawthorne’s Notebooks Reveal About His Creative Process",
+     "url": "https://lithub.com/what-nathaniel-hawthornes-notebooks-reveal-about-his-creative-process/",
+     "source": "Literary Hub",
+     "access": "",
+     "why": "You will discover how Nathaniel Hawthorne bypassed conventional careers to retreat to Salem and develop his creative ideas in private notebooks."
     },
     {
      "kind": "article",
      "label": "Short story",
-     "title": "Everyone Is Drunk on Christmas Charity",
-     "url": "https://electricliterature.com/christmas-is-a-sad-season-for-the-poor-by-john-cheever/",
-     "source": "Electric Literature",
+     "title": "Squash Blossom Fritters",
+     "url": "https://wordswithoutborders.org/read/article/2026-12/squash-blossom-fritters-lahiri-sinha/",
+     "source": "Words Without Borders",
      "access": "",
-     "why": ""
+     "why": "You will enter a sunlit dining space where mysterious glass jars hold ingredients known only to regular patrons."
     },
     {
      "kind": "article",
      "label": "Science, tech, and math",
-     "title": "Male Birds With Cheating Mates Spy on Their Neighbors More",
-     "url": "https://nautil.us/male-birds-with-cheating-mates-spy-on-their-neighbors-more-1288085/",
-     "source": "Nautilus",
-     "access": "May be paywalled",
-     "why": ""
+     "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+     "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+     "source": "Quanta",
+     "access": "",
+     "why": "You will explore how the surprising disproof of a flagship hypothesis has upended core assumptions about computational difficulty."
     },
     {
      "kind": "article",
      "label": "Life",
-     "title": "The Bird in the Heart, the Sea in the Soul, and How to Be More Alive: The Best of The Marginalian 2026",
-     "url": "https://www.themarginalian.org/2026/12/28/best-of-2026/",
-     "source": "The Marginalian",
+     "title": "Experience: I spent new year trapped overnight in a cable car",
+     "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/experience-new-year-trapped-overnight-cable-car-albuquerque",
+     "source": "The Guardian",
      "access": "",
-     "why": ""
+     "why": "You will read about a harrowing New Year's Eve spent stranded inside a cable car high above Albuquerque during a storm."
     },
     {
      "kind": "article",
      "label": "Out of your comfort zone",
-     "title": "Watch the World’s Most Popular New Year’s Eve Movie: The Soviet Rom-Com The Irony of Fate (1976)",
-     "url": "https://www.openculture.com/2026/12/watch-the-worlds-most-popular-new-years-eve-movie.html",
-     "source": "Open Culture",
+     "title": "Demanding the Impossible: Bruno Taut’s Alpine Architektur (1919)",
+     "url": "https://publicdomainreview.org/collection/alpine-architecture",
+     "source": "The Public Domain Review",
      "access": "",
-     "why": ""
+     "why": "You will discover visionary 1919 paper architecture from an idealist planner who envisioned completely renovating the Alps."
     }
    ],
-   "music": null,
-   "video": {
-    "title": "21. Majapahit - Empire of the Islands",
-    "url": "https://youtu.be/wP14-UMT3dk",
-    "source": "Fall of Civilizations",
-    "length": "4 hr 32 min",
-    "why": ""
+   "music": {
+    "artist": "RRRomeo",
+    "title": "RRRomeo",
+    "why": "You will enjoy a moody, funk-infused pop release co-produced with Chromeo that explores themes of desire.",
+    "url": "https://open.spotify.com/search/RRRomeo%20RRRomeo"
    },
-   "by_gemini": false
+   "video": {
+    "title": "We need to talk about Tupac",
+    "url": "https://youtu.be/QsDJsj2HgeY",
+    "source": "F.D Signifier",
+    "length": "1 hr 9 min",
+    "why": "You will gain deep insight into hip-hop culture through a thoughtful examination of Tupac Shakur's legacy."
+   },
+   "by_gemini": true
   }
  }
 }
